@@ -1,0 +1,31 @@
+# Axe 7 : mains hors du volant. Tous les réglages de l'axe sont ici.
+
+detection:
+  backend: mediapipe            # mediapipe (sans entraînement) ou yolo (après entraînement)
+  mediapipe:
+    model_path: weights/hand_landmarker.task   # téléchargé automatiquement au premier lancement
+    num_hands: 2
+    min_detection_confidence: 0.5
+    min_presence_confidence: 0.5
+    min_tracking_confidence: 0.5
+  yolo:
+    weights: weights/hands_yolov8n.pt
+    conf: 0.35
+    imgsz: 640
+    max_hands: 2
+
+zone:
+  file: profiles/wheel_zone.json   # zone du volant dessinée à la souris (propre à chaque installation)
+  margin_px: 25                    # tolérance autour du contour, en pixels
+
+contact:
+  min_inside_ratio: 0.35     # part des points de la main qui doit être dans la zone (en plus du centre de la paume)
+  loss_tolerance_s: 0.25     # une main perdue moins longtemps compte encore sur le volant
+  min_hands_on: 1            # nombre minimal de mains sur le volant (1 = une main suffit)
+  no_hand_confidence: 0.6    # confiance du canal quand aucune main n'est vue
+
+decision:
+  level_1_s: 2.0    # durée sans main sur le volant avant le niveau 1
+  level_2_s: 4.0
+  level_3_s: 7.0
+  recover_s: 0.5    # durée avec contact avant de revenir à l'état normal (évite les clignotements)

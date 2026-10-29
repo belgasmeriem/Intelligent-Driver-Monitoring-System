@@ -1,0 +1,44 @@
+# Réglages de l'interface PySide6 (cockpit/). Tout est indicatif : on règle à l'œil sur l'écran de démo.
+# Si ce fichier manque, les valeurs par défaut de cockpit/config.py sont utilisées.
+
+cameras:
+  front: 0            # indice de la webcam avant (surchargé par --camera)
+  rear: 1             # indice de la webcam arrière (surchargé par --rear-camera ; --no-rear la désactive)
+
+publish_hz: 15        # nombre d'états envoyés à l'interface par seconde (10 à 15)
+frames:
+  front_width: 640    # largeur des images envoyées à l'interface (px)
+  rear_width: 320
+
+layout:
+  rear_stretch: 2     
+  front_stretch: 3
+  camera_gap_px: 12   
+  camera_radius_px: 12 # Coins un peu moins arrondis, plus "technique"
+  video_fit: smart    
+  max_crop: 0.25      
+  left_column_px: 360 # Un peu plus large pour la voiture 3D
+
+car:
+  driver_side: left   # left ou right : côté du conducteur vu de dessus (à vérifier sur la photo)
+  # positions relatives (0 à 1) des voyants dans la photo assets/car_top.png (recadrée) : [x, y]
+  head: [0.384, 0.58]
+  eyes: [0.384, 0.47]
+  hands: [0.384, 0.37]
+
+pill:
+  max_width_ratio: 0.8   # la pilule ne dépasse jamais 80 % de la largeur des webcams
+  height_px: 54
+  min_font_px: 16
+  max_font_px: 24
+
+stats:
+  score_weights:         # formule INDICATIVE du score de session (plan D7)
+    drowsy: 0.5
+    head_down: 0.3
+    hands: 0.3
+    distraction: 0.3
+    n1: 2.0
+    n2: 5.0
+    n3: 10.0
+    microsleep: 8.0

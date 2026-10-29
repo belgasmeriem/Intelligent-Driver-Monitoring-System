@@ -1,0 +1,34 @@
+quality:
+  face_hold_s: 1.5
+
+smoking_yolo:
+  weights: smoking_model/weights/best.pt
+  device: cpu
+  min_conf: 0.25
+  imgsz_full: 640
+  imgsz_roi_min: 480
+  imgsz_roi_max: 640
+  roi_half: 1.6
+  roi_every_n_busy: 1
+  roi_every_n_idle: 3
+  full_every_s: 1.5
+  noface_every_s: 0.5
+  hold_s: 0.8
+  merge_iou: 0.5
+  async_mode: true
+
+smoking:
+  mouth_radius: 0.60
+  mouth_rect_w: 0.45
+  mouth_rect_h: 0.35
+  hand_mouth: 0.80
+  overlap_min: 2
+  present_min_on_s: 0.0
+  present_max_gap_s: 1.0
+  puff_min_on_s: 0.3
+  puff_max_gap_s: 0.5
+  puff_min_event_s: 0.5
+  active_level: 1
+  prolonged_s: 4.0
+  repeat_count: 3
+  repeat_window_s: 60.0

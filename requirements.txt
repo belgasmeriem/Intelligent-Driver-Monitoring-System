@@ -1,0 +1,10 @@
+# Python 3.10 - 3.12. OpenCV est installé automatiquement par mediapipe (ne pas ajouter opencv-python).
+mediapipe==0.10.21
+numpy>=1.26,<2
+pyyaml        # config/hands_off.yaml
+matplotlib    # scripts/hands_off_simulate.py (graphique)
+pytest        # tests
+# Téléphone / boisson / cigarette (YOLO) et détecteur de mains YOLO optionnel (licence AGPL-3.0).
+# Installer torch CPU avant : pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+ultralytics
+PySide6>=6.6

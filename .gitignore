@@ -1,0 +1,16 @@
+﻿@"
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.log
+.env
+.pytest_cache/
+.idea/
+.vscode/
+data/
+reports/
+"@ | Out-File -Encoding utf8 .gitignore
+venv/
+__pycache__/
+.pytest_cache/

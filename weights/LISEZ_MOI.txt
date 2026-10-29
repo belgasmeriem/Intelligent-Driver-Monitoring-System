@@ -1,0 +1,6 @@
+Modèle de mains MediaPipe : hand_landmarker.task (placé ICI, dans le projet)
+
+Automatique :   python hands_off.py model      (3 tentatives)
+Manuel (si le réseau échoue) : téléchargez dans le navigateur
+  https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+et enregistrez le fichier sous :   weights\hand_landmarker.task

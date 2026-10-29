@@ -1,0 +1,1 @@
+Ici sera enregistrée la zone du volant (wheel_zone.json), dessinée à la première démo.

@@ -1,0 +1,72 @@
+# Tous les seuils du module téléphone / boisson.
+# Les valeurs sont des points de départ : à régler sur VOS vidéos (jeu de réglage),
+# puis à geler avant le test final.
+
+models:
+  face: models/face_landmarker.task
+  hand: models/hand_landmarker.task
+
+yolo:
+  weights: yolov8n.pt        # yolov8s.pt = plus précis, plus lent
+  imgsz: 640
+  run_every_n: 3             # YOLO toutes les N images (les détections sont conservées entre-temps)
+  hold_s: 0.6                # durée de conservation d'une détection
+  device: cpu
+  trigger_on_hands: false    # true : YOLO seulement si une main est visible
+  conf:                      # seuil de confiance par classe (passe plein écran)
+    phone: 0.30
+    bottle: 0.15
+    cup: 0.15
+    wine glass: 0.15
+  container_hold_s: 0.8      # une bouteille détectée est conservée 0,8 s (elle disparaît quand elle est inclinée)
+  roi_enabled: true          # passe YOLO supplémentaire autour de la bouche quand une main en est proche
+  roi_trigger: 1.3           # main à moins de 1,3 x largeur du visage de la bouche
+  roi_always: true           # passe autour de la bouche aussi sans main détectée (la main cachée par la bouteille n'est pas toujours vue)
+  roi_half: 1.4              # demi-taille du recadrage (x largeur du visage)
+  roi_conf: 0.10             # seuil bas : la position (bouche + main) filtre déjà les faux positifs
+  roi_imgsz: 640
+
+quality:
+  face_hold_s: 0.5           # on garde le dernier visage si perdu moins de 0,5 s
+  min_face_ratio: 0.08       # largeur visage / largeur image
+  max_face_ratio: 0.70
+  dark_lum: 50
+  very_dark_lum: 30
+
+calibration:
+  neutral_s: 3.0             # regard droit
+  down_s: 2.0                # puis tête baissée (détecte le signe du pitch)
+  min_delta_deg: 5.0
+  default_down_sign: 1
+
+phone:
+  overlap_min: 2             # nb de points de la main dans la boîte du téléphone
+  ear_radius: 0.75           # distance centre téléphone -> oreille / largeur visage
+  ear_alone_conf: 0.45       # téléphone à l'oreille sans main visible : confiance mini
+  near_face: 1.8
+  head_down_deg: 15.0
+  head_turn_deg: 30.0
+  hand_ear_radius: 0.8
+  probable_enabled: true     # main à l'oreille sans téléphone détecté (téléphone caché par la main)
+  box_min_on_s: 0.5
+  box_max_gap_s: 0.8
+  probable_min_on_s: 2.5
+  probable_max_gap_s: 0.8
+  level1_s: 1.0
+  level2_s: 2.0              # plan : téléphone > 2 s = distraction niveau 2
+  probable_max_level: 1
+
+drink:
+  mouth_radius: 1.1          # distance centre du récipient -> bouche / largeur du visage
+  mouth_rect_w: 0.6          # ... ou récipient qui touche un rectangle autour de la bouche
+  mouth_rect_h: 0.5
+  hand_mouth: 0.8
+  active_level: 1            # 1 = avertissement dès la gorgée confirmée ; 0 = strict plan (compter seulement)
+  head_back_deg: 8.0
+  min_on_s: 0.35
+  max_gap_s: 0.5
+  min_event_s: 0.6           # en dessous : pas compté comme gorgée
+  prolonged_s: 3.0           # plan : alerte si > 3 s
+  prolonged2_s: 6.0
+  repeat_count: 3            # plan : alerte si répété
+  repeat_window_s: 60.0

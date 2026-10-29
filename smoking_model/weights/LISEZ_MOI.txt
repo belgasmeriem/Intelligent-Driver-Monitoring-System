@@ -1,0 +1,8 @@
+Poids du modele cigarette (YOLOv8s) : placez ici le fichier
+
+    smoking_model/weights/best.pt
+
+Les autres checkpoints (epoch_*_last.pt) ne sont pas utilises.
+Sans ce fichier, le programme demarre quand meme : seule la detection de cigarette est desactivee
+(message "[smoking] unavailable" au lancement). Autre emplacement : --smoking-weights chemin/vers/best.pt
+ou la cle smoking_yolo.weights dans config/smoking.yaml.
