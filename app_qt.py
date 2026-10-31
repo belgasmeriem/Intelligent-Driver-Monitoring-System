@@ -24,6 +24,7 @@ def parse(argv=None):
     p = argparse.ArgumentParser(add_help=False)
     p.add_argument("--fake", action="store_true", help="états factices, sans caméra ni modèle")
     p.add_argument("--fullscreen", action="store_true")
+    p.add_argument("--no-intro", action="store_true", help="démarrer directement sur la page Live")
     p.add_argument("--no-rear", action="store_true", help="pas de caméra arrière")
     p.add_argument("--config", default=None, help="fichier de réglages (défaut : config/cockpit.yaml)")
     p.add_argument("-h", "--help", action="store_true")
@@ -65,7 +66,7 @@ def main(argv=None) -> int:
             args.rear_camera = int(cfg["cameras"]["rear"])
         service = DetectionService(args, cfg, camera_explicit=camera_explicit)
 
-    win = MainWindow(service, cfg, fullscreen=own.fullscreen)
+    win = MainWindow(service, cfg, fullscreen=own.fullscreen, home=not own.no_intro)
     win.show()
     service.start()
     code = app.exec()

@@ -57,6 +57,7 @@ class CameraZone(QWidget):
 
 class LivePage(T.CockpitBackground):
     stats_requested = Signal()
+    settings_requested = Signal()
 
     def __init__(self, cfg: dict, parent=None):
         super().__init__(parent)
@@ -83,6 +84,7 @@ class LivePage(T.CockpitBackground):
 
         self.bottom = BottomBar()
         self.bottom.stats_clicked.connect(self.stats_requested)
+        self.bottom.settings_clicked.connect(self.settings_requested)
         outer.addWidget(self.bottom)
 
     # ------------------------------------------------------------------ état -> écran

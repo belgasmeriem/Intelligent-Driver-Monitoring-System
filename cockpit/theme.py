@@ -176,4 +176,9 @@ QLineEdit {{ background: rgba(0, 0, 0, 150); border: 1px solid rgba(0, 229, 255,
             padding: 0 12px; min-height: 30px; font-size: 12px; }}
 QLineEdit:focus {{ border-color: {CYAN}; }}
 QDialog {{ background: {BG_TOP}; }}
+QComboBox {{ background: rgba(0, 0, 0, 150); border: 1px solid rgba(0, 229, 255, 100); border-radius: 6px;
+            padding: 0 12px; min-height: 30px; font-size: 12px; }}
+QComboBox:hover, QComboBox:focus {{ border-color: {CYAN}; }}
+QComboBox QAbstractItemView {{ background: {PANEL}; border: 1px solid {CYAN}; outline: 0;
+                              selection-background-color: rgba(0, 229, 255, 70); }}
 """

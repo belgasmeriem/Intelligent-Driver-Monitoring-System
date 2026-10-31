@@ -54,6 +54,24 @@ class UiState:
     eyes_closed: bool = False
     gaze: str = "FORWARD"
     cause: str = "NONE"             # NONE, ANALYSING, PHONE, ASLEEP
+    perclos: float = 0.0
+    eyes_closed_s: float = 0.0
+    gaze_away: bool = False
+    head_calib_done: bool = True
+    # --- modules téléphone / boisson / cigarette ("OFF", "CALIB", "ON")
+    phone_state: str = "OFF"
+    drink_state: str = "OFF"
+    smoke_state: str = "OFF"
+    phone_level: int = 0
+    phone_subtype: str = ""
+    phone_s: float = 0.0
+    phone_head_down: bool = False
+    drink_level: int = 0
+    drink_s: float = 0.0
+    drink_count: int = 0
+    smoke_level: int = 0
+    smoke_s: float = 0.0
+    smoke_puffs: int = 0
     # --- mains
     hands_on: bool | None = None    # None = inconnu (pas de caméra arrière, caméra perdue)
     hands_off_s: float = 0.0

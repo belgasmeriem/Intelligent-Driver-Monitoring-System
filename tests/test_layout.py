@@ -74,7 +74,7 @@ def test_stats_page_tiles_do_not_overlap(app, size):
     app.processEvents()
     from cockpit.pages.stats_page import StatTile
     from cockpit.widgets.gauges import Card
-    cards = [rect_in(c, win.stats) for c in win.stats.findChildren(Card)]
+    cards = [rect_in(c, win.stats) for c in win.stats.findChildren(Card) if c.isVisibleTo(win.stats)]
     for i, a in enumerate(cards):
         for b in cards[i + 1:]:
             assert not a.intersects(b), (a, b)

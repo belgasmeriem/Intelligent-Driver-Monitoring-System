@@ -280,6 +280,10 @@ class DetectionService(QThread):
         if m.face:
             self._held.update(ear=m.avg_ear, mar=m.mar, gaze=m.gaze_distraction or "FORWARD")
         away_alarm = m.last_away > AWAY_ALARM_S and cause not in (M.PHONE, M.SLEEP)
+        bs = extra.state if extra is not None else None
+        pd_on = extra is not None and extra.pd is not None
+        sm_on = extra is not None and extra.sm is not None
+        pd_state = "OFF" if not pd_on else ("CALIB" if extra.calibrating else "ON")
         distraction = bool(m.phone_distraction or away_alarm or (extra is not None and extra.warning))
         calib_msg = ""
         if m.last_calibrating:
@@ -296,6 +300,14 @@ class DetectionService(QThread):
             face=m.face, driver_state=m.driver_state, head_text=head_text, yaw=hv.yaw, pitch=hv.pitch,
             head_dir=hv.direction, head_live=hv.live,
             head_down_s=down_s, head_down_limit_s=float(self.args.head_down_seconds), head_status=status,
+            perclos=float(m.perclos.value), eyes_closed_s=float(m.eye_closed_duration), gaze_away=bool(away_alarm),
+            head_calib_done=bool(m.calib.done), phone_state=pd_state, drink_state=pd_state,
+            smoke_state="ON" if sm_on else "OFF",
+            phone_level=bs.phone_level if bs else 0, phone_subtype=bs.phone_subtype if bs else "",
+            phone_s=bs.phone_s if bs else 0.0, phone_head_down=bool(m.phone_distraction),
+            drink_level=bs.drink_level if bs else 0, drink_s=bs.drink_s if bs else 0.0,
+            drink_count=bs.drink_count if bs else 0, smoke_level=bs.smoke_level if bs else 0,
+            smoke_s=bs.smoke_s if bs else 0.0, smoke_puffs=bs.smoke_puffs if bs else 0,
             ear=self._held["ear"], mar=self._held["mar"], yawn_count=m.yawn_count, eyes_closed=bool((m.closure or 0.0) >= 0.5),
             gaze=self._held["gaze"], cause=CAUSE_NAMES.get(cause, "NONE"),
             hands_on=(m.hands_on if hands_known else None), hands_off_s=m.hands_off_s, hands_level=m.hands_level,

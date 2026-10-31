@@ -1,8 +1,10 @@
 """Barre du bas (page Live) : son · recalibrer · volant · cacher la caméra arrière · nom · [STATISTICS ›] (plan 7.3)."""
 from __future__ import annotations
 
-from PySide6.QtCore import Signal
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLineEdit, QPushButton
+from PySide6.QtCore import QSize, Signal
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QPushButton
+
+from .. import icons as I
 
 
 class BottomBar(QFrame):
@@ -10,7 +12,7 @@ class BottomBar(QFrame):
     recalibrate = Signal()
     redraw_wheel = Signal()
     rear_visibility = Signal(bool)
-    name_changed = Signal(str)
+    settings_clicked = Signal()
     stats_clicked = Signal()
 
     def __init__(self, parent=None):
@@ -24,6 +26,8 @@ class BottomBar(QFrame):
         self.sound = QPushButton("SOUND ON")
         self.sound.setCheckable(True)
         self.sound.setChecked(True)
+        self.sound.setIcon(I.sound_icon())
+        self.sound.setIconSize(QSize(18, 18))
         self.sound.toggled.connect(self._on_sound)
         self.recal = QPushButton("RECALIBRATE")
         self.recal.clicked.connect(self.recalibrate)
@@ -32,16 +36,15 @@ class BottomBar(QFrame):
         self.rear = QPushButton("HIDE REAR CAM")
         self.rear.setCheckable(True)
         self.rear.toggled.connect(self._on_rear)
-        self.name = QLineEdit()
-        self.name.setPlaceholderText("Driver name")
-        self.name.setMaxLength(24)
-        self.name.setFixedWidth(170)
-        self.name.editingFinished.connect(lambda: self.name_changed.emit(self.name.text().strip() or "Guest"))
+        self.settings = QPushButton("SETTINGS")
+        self.settings.setIcon(I.icon("gear"))
+        self.settings.setIconSize(QSize(18, 18))
+        self.settings.clicked.connect(self.settings_clicked)
         self.stats = QPushButton("STATISTICS  ›")
         self.stats.setObjectName("primary")
         self.stats.clicked.connect(self.stats_clicked)
 
-        for w in (self.sound, self.recal, self.wheel, self.rear, self.name):
+        for w in (self.sound, self.recal, self.wheel, self.rear, self.settings):
             lay.addWidget(w)
         lay.addStretch(1)
         lay.addWidget(self.stats)

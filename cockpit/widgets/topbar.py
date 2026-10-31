@@ -1,9 +1,12 @@
 """Barre du haut : (bouton ‹ LIVE) · marque · heure · nom du conducteur · Front / Rear · FPS (plan 7.3)."""
 from __future__ import annotations
 
-from PySide6.QtCore import QDateTime, Qt, QTimer, Signal
+from PySide6.QtCore import QDateTime, QSize, Qt, QTimer, Signal
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QWidget
 
+from .. import icons as I
+from .. import settings as S
+from .. import theme as T
 from ..state import UiState
 
 
@@ -36,9 +39,14 @@ class TopBar(QFrame):
         self.back.setVisible(with_back)
         self.back.setFixedWidth(110)
         self.back.clicked.connect(self.back_clicked)
-        brand = QLabel("DMS  ·  DRIVER MONITOR")
+        logo = QLabel()
+        logo.setPixmap(I.pixmap("car", T.CYAN, 1.8, 44))
+        logo.setFixedSize(26, 26)
+        logo.setScaledContents(True)
+        brand = QLabel("DRIVER MONITORING SYSTEM")
         brand.setObjectName("title")
         ll.addWidget(self.back)
+        ll.addWidget(logo)
         ll.addWidget(brand)
         ll.addStretch(1)
 
@@ -48,11 +56,24 @@ class TopBar(QFrame):
         cl.setSpacing(10)
         self.clock = QLabel("--:--")
         self.clock.setStyleSheet("font-size:18px;font-weight:700;")
+        self.driver_chip = QFrame()
+        self.driver_chip.setObjectName("driverChip")
+        self.driver_chip.setFixedHeight(28)
+        self.driver_chip.setStyleSheet(
+            "QFrame#driverChip{background:rgba(0,229,255,30);border:1px solid rgba(0,229,255,100);border-radius:6px;}"
+            "QFrame#driverChip QLabel{background:transparent;border:none;font-size:11px;font-weight:600;letter-spacing:1px;}")
+        dl = QHBoxLayout(self.driver_chip)
+        dl.setContentsMargins(10, 0, 12, 0)
+        dl.setSpacing(7)
+        user = QLabel()
+        user.setPixmap(I.pixmap("user", T.CYAN, 1.9, 36))
+        user.setFixedSize(16, 16)
+        user.setScaledContents(True)
         self.driver = QLabel("Guest")
-        self.driver.setObjectName("chip")
-        self.driver.setFixedHeight(28)
+        dl.addWidget(user)
+        dl.addWidget(self.driver)
         cl.addWidget(self.clock)
-        cl.addWidget(self.driver)
+        cl.addWidget(self.driver_chip)
 
         right = QWidget()
         rl = QHBoxLayout(right)
@@ -62,7 +83,8 @@ class TopBar(QFrame):
         self.front = QLabel("FRONT OK")
         self.rear = QLabel("REAR OK")
         self.fps = QLabel("FPS 0")
-        for w in (self.front, self.rear, self.fps):
+        self._chips = (self.front, self.rear, self.fps)
+        for w in self._chips:
             w.setObjectName("chip")
             w.setFixedHeight(28)
             rl.addWidget(w)
@@ -71,13 +93,22 @@ class TopBar(QFrame):
         lay.addWidget(center, 0)
         lay.addWidget(right, 1)
 
+        self._tz = S.make_timezone("")
+        self._clock_fmt = "HH:mm"
         self._tick()
         t = QTimer(self)
         t.timeout.connect(self._tick)
         t.start(1000)
 
     def _tick(self):
-        self.clock.setText(QDateTime.currentDateTime().toString("HH:mm"))
+        self.clock.setText(QDateTime.currentDateTimeUtc().toTimeZone(self._tz).toString(self._clock_fmt))
+
+    def apply_settings(self, settings: dict):
+        self._tz = S.make_timezone(settings["timezone"])
+        self._clock_fmt = "HH:mm" if settings["clock_24h"] else "hh:mm AP"
+        for w in self._chips:
+            w.setVisible(bool(settings["show_status_chips"]))
+        self._tick()
 
     def update_state(self, s: UiState):
         set_chip(self.front, "FRONT OK" if s.front_ok else "FRONT LOST", s.front_ok)
